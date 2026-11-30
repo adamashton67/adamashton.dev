@@ -339,10 +339,6 @@ h2 {
   background: #38bdf833;
 }
 
-.project-link-hidden {
-  display: none !important;
-}
-
 .projects-grid {
   display: grid;
   gap: 18px;
@@ -379,6 +375,112 @@ h2 {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+}
+
+.project-gallery-featured {
+  display: block;
+}
+
+.project-gallery-featured figure {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.project-detail-back {
+  display: inline-block;
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-detail-back:hover {
+  text-decoration: underline;
+}
+
+.project-detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: 32px 0 38px;
+}
+
+.project-detail-intro h1 {
+  margin: 0 0 14px;
+  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+  letter-spacing: -.05em;
+  line-height: 1.05;
+}
+
+.project-detail p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.project-detail .project-detail-lead {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.4;
+}
+
+.project-detail-intro .tags {
+  margin: 20px 0 0;
+}
+
+.project-detail-section {
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+}
+
+.project-detail-section h2 {
+  margin: 0 0 16px;
+}
+
+.project-detail-features,
+.project-detail-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.project-detail-features {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.project-detail-section h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.project-detail-section p {
+  margin: 0;
+}
+
+.project-detail-shot {
+  margin: 0;
+}
+
+.project-detail-shot a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.project-detail-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-detail-shot figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.45;
 }
 
 .cert-grid {
@@ -517,6 +619,14 @@ footer p {
     height: 320px;
   }
 
+  .project-detail-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .project-detail-intro {
+    max-width: 640px;
+  }
+
   .headshot {
     max-width: 380px;
   }
@@ -555,6 +665,7 @@ footer p {
 
   .project-image {
     order: 1;
+    width: 100%;
     height: 210px;
   }
 
@@ -585,6 +696,15 @@ footer p {
 
   .project-gallery figure {
     height: 210px;
+  }
+
+  .project-gallery-featured figure {
+    height: auto;
+  }
+
+  .project-detail-features,
+  .project-detail-gallery {
+    grid-template-columns: 1fr;
   }
 
   .cert-image {

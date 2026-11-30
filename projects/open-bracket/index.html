@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Open Bracket | Adam Ashton</title>
+    <meta name="description" content="How Adam Ashton built Open Bracket, a daily coding challenge platform with an in-browser editor, ranked leaderboards and automated challenge publishing.">
+    <link rel="canonical" href="https://adamashton.dev/projects/open-bracket/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Open Bracket | Adam Ashton">
+    <meta property="og:description" content="A daily coding challenge platform built to make regular coding practice easier to stick with.">
+    <meta property="og:url" content="https://adamashton.dev/projects/open-bracket/">
+    <meta property="og:image" content="https://adamashton.dev/images/open-bracket/today.jpg">
+    <meta property="og:image:alt" content="The Open Bracket daily challenge screen">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">ADAM ASHTON</a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/projects/">Projects</a>
+        <a href="/certifications">Certifications</a>
+        <a href="/#about">About</a>
+        <a href="/#journey">Journey</a>
+        <a href="/#skills">Skills</a>
+        <a class="nav-cv" href="/cv/Adam_Ashton_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+      </nav>
+    </header>
+
+    <main class="project-detail">
+      <a class="project-detail-back" href="/projects/">← All projects</a>
+
+      <section class="project-detail-hero" aria-labelledby="project-name">
+        <div class="project-detail-intro">
+          <h1 id="project-name">Open Bracket</h1>
+          <p class="project-detail-lead">A daily coding challenge platform built to make regular practice easier to stick with.</p>
+          <p>Open Bracket is my most ambitious project and my personal favourite. I wanted to give people a clear place to start, with a fresh problem each day and a tougher track for when they want more of a challenge.</p>
+          <div class="buttons">
+            <a class="primary" href="https://playopenbracket.com/today/">Play today’s challenge →</a>
+          </div>
+          <div class="tags" aria-label="Technologies">
+            <span>Python</span><span>Django</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>Railway</span>
+          </div>
+        </div>
+        <figure class="project-detail-shot">
+          <a href="/images/open-bracket/today.jpg">
+            <img src="/images/open-bracket/today.jpg" width="1280" height="720" alt="Daily challenge screen with Standard and Advanced tracks, leaderboard and streak panel">
+          </a>
+          <figcaption>The Today screen, with both challenge tracks and a snapshot of the day’s standings.</figcaption>
+        </figure>
+      </section>
+
+      <section class="project-detail-section" aria-labelledby="playing-heading">
+        <h2 id="playing-heading">What players can do</h2>
+        <div class="project-detail-features">
+          <article class="panel">
+            <h3>Pick a daily challenge</h3>
+            <p>Choose the Standard track for a range of difficulties across the week or the Advanced track for a harder problem every day.</p>
+          </article>
+          <article class="panel">
+            <h3>Write and test in the browser</h3>
+            <p>Read the brief, write Python or JavaScript and run sample tests without creating an account.</p>
+          </article>
+          <article class="panel">
+            <h3>Compete and build a streak</h3>
+            <p>Use a free account to submit official solutions, see how you rank for speed, efficiency or code golf, and track your streaks and achievement badges.</p>
+          </article>
+        </div>
+        <div class="project-detail-gallery">
+          <figure class="project-detail-shot">
+            <a href="/images/open-bracket/workspace.jpg">
+              <img src="/images/open-bracket/workspace.jpg" width="1280" height="720" loading="lazy" alt="Challenge brief beside the Python editor and Run tests button">
+            </a>
+            <figcaption>The coding workspace puts the brief and editor side by side.</figcaption>
+          </figure>
+          <figure class="project-detail-shot">
+            <a href="/images/open-bracket/badges.jpg">
+              <img src="/images/open-bracket/badges.jpg" width="1280" height="720" loading="lazy" alt="Bronze, silver, gold, diamond and emerald achievement badges">
+            </a>
+            <figcaption>Milestone badges reward players as they complete more challenges.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="project-detail-section" aria-labelledby="engineering-heading">
+        <h2 id="engineering-heading">Behind the scenes</h2>
+        <div class="project-detail-gallery">
+          <article class="panel">
+            <h3>Judging submissions</h3>
+            <p>The React and TypeScript workspace gives players quick feedback from sample tests. For official submissions, a background worker runs code against hidden tests through Judge0. Django handles the submission workflow, and Supabase stores accounts, results and player progress.</p>
+          </article>
+          <article class="panel">
+            <h3>Publishing two challenges every day</h3>
+            <p>I built an owner console to draft, validate and schedule both tracks. I can import a full week of challenges in one batch, and a scheduled job publishes each day’s pair at midnight UK time, following GMT and BST.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer>
+        <h2>Adam Ashton</h2>
+        <p>Unified Communications Engineer exploring Python, automation and software development.</p>
+        <div class="footer-links">
+          <a href="https://github.com/adamashton67" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/adam-ashton-374401177" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="/cv/Adam_Ashton_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+        </div>
+        <p class="footer-copy">© 2026 Adam Ashton</p>
+      </footer>
+    </main>
+  </body>
+</html>

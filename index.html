@@ -56,7 +56,7 @@
           <div class="projects-header">
             <div class="projects-title">
               <h2>Featured Projects</h2>
-              <span id="projectCounter">01 / 02</span>
+              <span id="projectCounter">01 / 03</span>
             </div>
             <div class="mini-buttons">
               <button id="prevProject" aria-label="Previous project">‹</button>
@@ -67,17 +67,17 @@
           <article class="project-card">
             <div class="project-image">
               <button id="prevImage" class="image-arrow image-arrow-left" aria-label="Previous screenshot">‹</button>
-              <img id="projectImage" src="/images/Athena/Athena Dashboard.png" alt="Athena dashboard screenshot">
+              <img id="projectImage" src="/images/open-bracket/today.jpg" alt="Open Bracket daily challenge, with Standard and Advanced tracks, leaderboard and streak panel">
               <button id="nextImage" class="image-arrow image-arrow-right" aria-label="Next screenshot">›</button>
             </div>
-            <h3 id="projectTitle">Athena</h3>
+            <h3 id="projectTitle">Open Bracket</h3>
             <p id="projectDescription">
-              A full-stack Django application for managing customers, estimates, merchant invoices, materials and labour, featuring automated PDF estimate generation and a modern business workflow.
+              My most ambitious project and personal favourite. Open Bracket is a daily coding challenge platform where you can solve problems in your browser, build a streak and compete on the leaderboard.
             </p>
             <div class="tags" id="projectTags">
-              <span>Python</span><span>AI</span><span>Desktop App</span><span>SQLite</span>
+              <span>Python</span><span>Django</span><span>React</span><span>TypeScript</span><span>Supabase</span>
             </div>
-            <a id="projectLink" href="https://github.com/adamashton67/Athena" target="_blank">View project ↗</a>
+            <a id="projectLink" href="/projects/open-bracket/">View project →</a>
           </article>
         </div>
       </section>
@@ -198,28 +198,39 @@
     <script>
       const projects = [
         {
+          title: "Open Bracket",
+          description: "My most ambitious project and personal favourite. Open Bracket is a daily coding challenge platform where you can solve problems in your browser, build a streak and compete on the leaderboard.",
+          link: "/projects/open-bracket/",
+          tags: ["Python", "Django", "React", "TypeScript", "Supabase"],
+          images: [
+            ["/images/open-bracket/today.jpg", "Open Bracket daily challenge, with Standard and Advanced tracks, leaderboard and streak panel"],
+            ["/images/open-bracket/workspace.jpg", "Open Bracket challenge brief and in-browser Python editor"],
+            ["/images/open-bracket/badges.jpg", "Open Bracket milestone badges for completing Standard challenges"]
+          ]
+        },
+        {
           title: "Athena",
           description: "A full-stack Django application for managing customers, estimates, merchant invoices, materials and labour, featuring automated PDF estimate generation and a modern business workflow.",
           link: "https://github.com/adamashton67/Athena",
+          external: true,
           tags: ["Python", "AI", "Desktop App", "SQLite"],
           images: [
-            "/images/Athena/Athena Login.png",
-            "/images/Athena/Athena Dashboard.png",
-            "/images/Athena/Athena PDF.png",
-            "/images/Athena/Athena Estimate.png"
-          ],
-          alt: "Athena application screenshot"
+            ["/images/Athena/Athena Dashboard.png", "Athena dashboard"],
+            ["/images/Athena/Athena Login.png", "Athena login screen"],
+            ["/images/Athena/Athena PDF.png", "Athena PDF view"],
+            ["/images/Athena/Athena Estimate.png", "Athena estimate screen"]
+          ]
         },
         {
           title: "AI Trading Bot",
           description: "An automated trading system built with Python that analyses market data using OpenAI models before executing trades through API's. Includes configurable risk management, Discord notifications and fully automated daily operation.",
           link: "https://github.com/adamashton67/openai-trading-bot",
+          external: true,
           tags: ["Python", "OpenAI", "Alpaca", "Automation"],
           images: [
-            "/images/ai-trading-bot/Terminal output.png",
-            "/images/ai-trading-bot/Railway Hosting.png"
-          ],
-          alt: "AI Trading Bot screenshot"
+            ["/images/ai-trading-bot/Terminal output.png", "AI Trading Bot terminal output"],
+            ["/images/ai-trading-bot/Railway Hosting.png", "AI Trading Bot Railway hosting screen"]
+          ]
         }
       ];
 
@@ -235,20 +246,17 @@
 
       function renderProject() {
         const project = projects[projectIndex];
+        const [imageSource, imageDescription] = project.images[imageIndex];
         projectTitle.textContent = project.title;
         projectDescription.textContent = project.description;
-        projectImage.src = project.images[imageIndex];
-        projectImage.alt = project.alt;
+        projectImage.src = imageSource;
+        projectImage.alt = imageDescription;
         projectTags.innerHTML = project.tags.map((tag) => `<span>${tag}</span>`).join("");
         projectCounter.textContent = `${String(projectIndex + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
 
-        if (project.link) {
-          projectLink.href = project.link;
-          projectLink.classList.remove("project-link-hidden");
-        } else {
-          projectLink.removeAttribute("href");
-          projectLink.classList.add("project-link-hidden");
-        }
+        projectLink.href = project.link;
+        projectLink.target = project.external ? "_blank" : "_self";
+        projectLink.textContent = project.external ? "View project ↗" : "View project →";
       }
 
       document.getElementById("nextProject").addEventListener("click", () => {
