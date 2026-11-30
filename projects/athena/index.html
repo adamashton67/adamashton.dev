@@ -15,14 +15,16 @@
     <meta property="og:image:alt" content="The Athena dashboard">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="/styles.css">
+    <script src="/navigation.js" defer></script>
   </head>
   <body>
     <header>
       <a class="brand" href="/">ADAM ASHTON</a>
-      <nav aria-label="Main navigation">
+      <button class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+      <nav id="site-nav" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="/projects/">Projects</a>
-        <a href="/certifications">Certifications</a>
+        <a href="/certifications/">Certifications</a>
         <a href="/#about">About</a>
         <a href="/#journey">Journey</a>
         <a href="/#skills">Skills</a>
@@ -38,16 +40,13 @@
           <h1 id="project-name">Athena</h1>
           <p class="project-detail-lead">A web app for builders and tradespeople to track material costs and prepare customer estimates.</p>
           <p>I built Athena to keep the paperwork for a building job in one place, from recording the supplier invoice to pricing materials and labour and generating a branded PDF for the customer.</p>
-          <div class="buttons">
-            <a class="primary" href="https://github.com/adamashton67/Athena" target="_blank" rel="noopener">View in GitHub ↗</a>
-          </div>
           <div class="tags" aria-label="Technologies">
             <span>Python</span><span>Django</span><span>SQLite</span><span>WeasyPrint</span>
           </div>
         </div>
         <figure class="project-detail-shot">
           <a href="/images/Athena/Athena%20Dashboard.png">
-            <img src="/images/Athena/Athena%20Dashboard.png" width="2878" height="1504" alt="Athena dashboard with shortcuts to invoices, estimates, materials, customers and merchants">
+            <img src="/images/Athena/dashboard-preview.webp" width="1200" height="627" alt="Athena dashboard with shortcuts to invoices, estimates, materials, customers and merchants">
           </a>
           <figcaption>The dashboard brings the day-to-day paperwork into one place.</figcaption>
         </figure>
@@ -101,7 +100,7 @@
 
       <footer>
         <h2>Adam Ashton</h2>
-        <p>Unified Communications Engineer exploring Python, automation and software development.</p>
+        <p>Unified Communications Engineer building software and automation.</p>
         <div class="footer-links">
           <a href="https://github.com/adamashton67" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/adam-ashton-374401177" target="_blank" rel="noopener">LinkedIn ↗</a>

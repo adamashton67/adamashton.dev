@@ -15,14 +15,16 @@
     <meta property="og:image:alt" content="The Open Bracket daily challenge screen">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="/styles.css">
+    <script src="/navigation.js" defer></script>
   </head>
   <body>
     <header>
       <a class="brand" href="/">ADAM ASHTON</a>
-      <nav aria-label="Main navigation">
+      <button class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+      <nav id="site-nav" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="/projects/">Projects</a>
-        <a href="/certifications">Certifications</a>
+        <a href="/certifications/">Certifications</a>
         <a href="/#about">About</a>
         <a href="/#journey">Journey</a>
         <a href="/#skills">Skills</a>
@@ -101,7 +103,7 @@
 
       <footer>
         <h2>Adam Ashton</h2>
-        <p>Unified Communications Engineer exploring Python, automation and software development.</p>
+        <p>Unified Communications Engineer building software and automation.</p>
         <div class="footer-links">
           <a href="https://github.com/adamashton67" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/adam-ashton-374401177" target="_blank" rel="noopener">LinkedIn ↗</a>

@@ -3,28 +3,30 @@
   <head>
     <meta charset="utf-8">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Adam Ashton | Unified Communications Engineer</title>
-    <meta name="description" content="Adam Ashton is a Unified Communications Engineer exploring Python, automation and software development, with experience across Cisco UC, telecoms and workflow optimisation.">
+    <meta name="description" content="Adam Ashton is a Unified Communications Engineer who delivers Cisco UC and connectivity services and builds software and automation.">
     <meta name="author" content="Adam Ashton">
     <meta property="og:title" content="Adam Ashton | Portfolio">
-    <meta property="og:description" content="Unified Communications Engineer exploring Python, automation and software development.">
+    <meta property="og:description" content="Unified Communications Engineer building software and automation.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://adamashton.dev">
     <meta property="og:image" content="https://adamashton.dev/images/favicon-aa.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Adam Ashton | Portfolio">
-    <meta name="twitter:description" content="Unified Communications Engineer exploring Python, automation and software development.">
+    <meta name="twitter:description" content="Unified Communications Engineer building software and automation.">
     <meta name="twitter:image" content="https://adamashton.dev/images/favicon-aa.png">
     <link rel="stylesheet" href="/styles.css">
+    <script src="/navigation.js" defer></script>
   </head>
   <body>
     <header>
       <a class="brand" href="/">ADAM ASHTON</a>
-      <nav>
+      <button class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+      <nav id="site-nav" aria-label="Main navigation">
         <a href="/">Home</a>
-        <a href="/projects">Projects</a>
-        <a href="/certifications">Certifications</a>
+        <a href="/projects/">Projects</a>
+        <a href="/certifications/">Certifications</a>
         <a href="/#about">About</a>
         <a href="/#journey">Journey</a>
         <a href="/#skills">Skills</a>
@@ -35,12 +37,10 @@
     <main>
       <section class="hero">
         <div class="hero-copy">
-          <h1>
-            Unified Communications Engineer
-            <span>exploring Python, automation, and software development.</span>
-          </h1>
+          <h1>Unified Communications Engineer</h1>
+          <p class="hero-subtitle">Building software and automation</p>
           <p>
-            Delivering enterprise Cisco UC and connectivity solutions while building Python projects that automate workflows and solve practical operational challenges.
+            I deliver Cisco UC and connectivity services for enterprise and public sector customers. I also build web apps and tools for everyday workflows.
           </p>
           <div class="buttons">
             <a class="primary" href="/cv/Adam_Ashton_CV.pdf" target="_blank">▤ Download CV</a>
@@ -48,36 +48,43 @@
             <a href="https://www.linkedin.com/in/adam-ashton-374401177" target="_blank">LinkedIn ↗</a>
           </div>
         </div>
-        <img class="headshot" src="/images/headshot/headshot.jpeg" alt="Headshot of Adam Ashton">
+        <img class="headshot" src="/images/headshot/headshot-480.webp" srcset="/images/headshot/headshot-480.webp 480w, /images/headshot/headshot-800.webp 800w" sizes="(max-width: 412px) calc(100vw - 32px), 390px" width="480" height="640" alt="Headshot of Adam Ashton">
       </section>
 
       <section class="projects-section">
         <div class="panel projects-panel full-projects" id="projects">
           <div class="projects-header">
-            <div class="projects-title">
-              <h2>Featured Projects</h2>
-              <span id="projectCounter">01 / 03</span>
-            </div>
-            <div class="mini-buttons">
-              <button id="prevProject" aria-label="Previous project">‹</button>
-              <button id="nextProject" aria-label="Next project">›</button>
-            </div>
+            <h2>Featured Projects</h2>
+            <a href="/projects/">All projects →</a>
           </div>
+          <div class="project-selector" id="projectSelector" role="group" aria-label="Choose a featured project" hidden>
+            <button type="button" aria-pressed="true" aria-controls="featuredProject">Open Bracket</button>
+            <button type="button" aria-pressed="false" aria-controls="featuredProject">Athena</button>
+            <button type="button" aria-pressed="false" aria-controls="featuredProject">AI Trading Bot</button>
+          </div>
+          <p class="visually-hidden" id="projectStatus" role="status"></p>
 
-          <article class="project-card">
-            <div class="project-image">
-              <button id="prevImage" class="image-arrow image-arrow-left" aria-label="Previous screenshot">‹</button>
-              <img id="projectImage" src="/images/open-bracket/today.jpg" alt="Open Bracket daily challenge, with Standard and Advanced tracks, leaderboard and streak panel">
-              <button id="nextImage" class="image-arrow image-arrow-right" aria-label="Next screenshot">›</button>
+          <article class="project-card" id="featuredProject" aria-labelledby="projectTitle">
+            <div class="project-copy">
+              <h3 id="projectTitle">Open Bracket</h3>
+              <p id="projectDescription">
+                My most ambitious project and personal favourite. Open Bracket is a daily coding challenge platform where you can solve problems in your browser, build a streak and compete on the leaderboard.
+              </p>
+              <div class="tags" id="projectTags">
+                <span>Python</span><span>Django</span><span>React</span><span>TypeScript</span><span>Supabase</span>
+              </div>
+              <a id="projectLink" href="/projects/open-bracket/" rel="noopener">View project →</a>
             </div>
-            <h3 id="projectTitle">Open Bracket</h3>
-            <p id="projectDescription">
-              My most ambitious project and personal favourite. Open Bracket is a daily coding challenge platform where you can solve problems in your browser, build a streak and compete on the leaderboard.
-            </p>
-            <div class="tags" id="projectTags">
-              <span>Python</span><span>Django</span><span>React</span><span>TypeScript</span><span>Supabase</span>
+            <div class="project-media">
+              <div class="project-image">
+                <img id="projectImage" src="/images/open-bracket/today.jpg" width="1280" height="720" loading="lazy" alt="Open Bracket daily challenge, with Standard and Advanced tracks, leaderboard and streak panel">
+              </div>
+              <div class="screenshot-controls" id="screenshotControls" role="group" aria-label="Project screenshots" hidden>
+                <button type="button" id="prevImage" aria-label="Previous screenshot" aria-controls="projectImage">←</button>
+                <span id="screenshotCount" aria-hidden="true">Screenshot 1 of 3</span>
+                <button type="button" id="nextImage" aria-label="Next screenshot" aria-controls="projectImage">→</button>
+              </div>
             </div>
-            <a id="projectLink" href="/projects/open-bracket/">View project →</a>
           </article>
         </div>
       </section>
@@ -87,10 +94,10 @@
           <div class="panel about-panel" id="about">
             <h2>About Me</h2>
             <p>
-              I’m a Unified Communications and Connectivity professional with experience delivering and supporting large-scale Cisco UC and telecoms environments across enterprise and public sector customers.
+              I lead UC and connectivity provisioning at Cinos, where I coordinate SIP provisioning, number porting and circuit delivery.
             </p>
             <p>
-              Alongside my telecoms background, I’ve developed a strong interest in Python development, automation, and workflow optimisation, building projects that solve practical problems and improve operational efficiency. I’m particularly interested in how software can reduce repetitive tasks and make technical operations more reliable.
+              Outside telecoms, I built <a href="/projects/open-bracket/">Open Bracket</a> to make daily coding practice easier to stick with, and <a href="/projects/athena/">Athena</a> to help tradespeople track supplier purchases and prepare estimates.
             </p>
           </div>
 
@@ -132,51 +139,81 @@
           <h2>Career Journey</h2>
           <div class="timeline">
             <div class="timeline-item">
-              <div class="timeline-marker">
-                <div class="dot">🎓</div>
+              <div class="timeline-marker" aria-hidden="true">
+                <div class="timeline-badge">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <rect x="3" y="4" width="18" height="12" rx="2"/>
+                    <path d="M12 16v4M8 20h8M7 11h2l2-3 2 4 2-2h2"/>
+                  </svg>
+                </div>
                 <div class="timeline-line"></div>
               </div>
               <div>
-                <h3>Intern</h3>
-                <p>Built early experience across telecoms, support and technical delivery.</p>
+                <h3>Audio Visual Technician</h3>
+                <p class="timeline-meta">Remote Audio Visual Ltd · Sep 2015 to Nov 2016</p>
+                <p>Installed, tested and supported audiovisual systems at customer sites.</p>
               </div>
             </div>
             <div class="timeline-item">
-              <div class="timeline-marker">
-                <div class="dot">⚙️</div>
+              <div class="timeline-marker" aria-hidden="true">
+                <div class="timeline-badge">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <rect x="9" y="3" width="6" height="6" rx="1"/>
+                    <rect x="3" y="16" width="6" height="5" rx="1"/>
+                    <rect x="15" y="16" width="6" height="5" rx="1"/>
+                    <path d="M12 9v4M6 16v-3h12v3"/>
+                  </svg>
+                </div>
                 <div class="timeline-line"></div>
               </div>
               <div>
-                <h3>Engineer</h3>
-                <p>Delivered and supported Cisco UC and connectivity environments for enterprise and public sector customers.</p>
+                <h3>UC Consultant, Engineer and Intern</h3>
+                <p class="timeline-meta">Cinos · Nov 2016 to Oct 2021</p>
+                <p>Progressed from intern to consultant, supporting enterprise Cisco UC migrations, service changes and incident resolution.</p>
               </div>
             </div>
             <div class="timeline-item">
-              <div class="timeline-marker">
-                <div class="dot">💬</div>
+              <div class="timeline-marker" aria-hidden="true">
+                <div class="timeline-badge">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/>
+                    <path d="M7 8h10M7 12h6"/>
+                  </svg>
+                </div>
                 <div class="timeline-line"></div>
               </div>
               <div>
-                <h3>Consultant</h3>
-                <p>Worked across customer projects, solution support and technical problem solving.</p>
+                <h3>Unified Collaboration Consultant</h3>
+                <p class="timeline-meta">Block Solutions · Nov 2021 to Apr 2022</p>
+                <p>Advised customers on Cisco UC and worked with delivery teams to resolve operational issues.</p>
               </div>
             </div>
             <div class="timeline-item">
-              <div class="timeline-marker">
-                <div class="dot">📡</div>
+              <div class="timeline-marker" aria-hidden="true">
+                <div class="timeline-badge">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4"/>
+                  </svg>
+                </div>
               </div>
               <div>
-                <h3>UC Provisioning Manager</h3>
-                <p>Leading delivery and provisioning activities across large-scale UC and telecoms projects.</p>
+                <h3>Porting and Circuits Manager</h3>
+                <p class="timeline-meta">Cinos · Apr 2022 to present</p>
+                <p>Lead SIP provisioning, number porting and circuit delivery, and coordinate suppliers on enterprise and public sector programmes.</p>
               </div>
             </div>
             <div class="timeline-item timeline-item-separate">
-              <div class="timeline-marker">
-                <div class="dot">💻</div>
+              <div class="timeline-marker" aria-hidden="true">
+                <div class="timeline-badge">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/>
+                  </svg>
+                </div>
               </div>
               <div>
-                <h3>Automation &amp; Development</h3>
-                <p>Building Python projects to automate workflows, solve practical problems and continue growing as a developer.</p>
+                <h3>Software &amp; Automation Projects</h3>
+                <p class="timeline-meta">Personal projects</p>
+                <p>Built tools for telecoms workflows, including a Python utility that converts direct dial number ranges into regex patterns and exports them to Excel.</p>
               </div>
             </div>
           </div>
@@ -185,7 +222,7 @@
 
       <footer>
         <h2>Adam Ashton</h2>
-        <p>Unified Communications Engineer exploring Python, automation and software development.</p>
+        <p>Unified Communications Engineer building software and automation.</p>
         <div class="footer-links">
           <a href="https://github.com/adamashton67" target="_blank">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/adam-ashton-374401177" target="_blank">LinkedIn ↗</a>
@@ -214,7 +251,7 @@
           link: "/projects/athena/",
           tags: ["Python", "Django", "SQLite", "WeasyPrint"],
           images: [
-            ["/images/Athena/Athena Dashboard.png", "Athena dashboard"],
+            ["/images/Athena/dashboard-preview.webp", "Athena dashboard"],
             ["/images/Athena/Athena Login.png", "Athena login screen"],
             ["/images/Athena/Athena PDF.png", "Athena PDF view"],
             ["/images/Athena/Athena Estimate.png", "Athena estimate screen"]
@@ -222,13 +259,13 @@
         },
         {
           title: "AI Trading Bot",
-          description: "An automated trading system built with Python that analyses market data using OpenAI models before executing trades through API's. Includes configurable risk management, Discord notifications and fully automated daily operation.",
+          description: "A Python trading bot that uses OpenAI models to analyse market data and executes trades through the Alpaca API. It runs automatically each day, with configurable risk controls and Discord notifications.",
           link: "https://github.com/adamashton67/openai-trading-bot",
           external: true,
           tags: ["Python", "OpenAI", "Alpaca", "Automation"],
           images: [
-            ["/images/ai-trading-bot/Terminal output.png", "AI Trading Bot terminal output"],
-            ["/images/ai-trading-bot/Railway Hosting.png", "AI Trading Bot Railway hosting screen"]
+            ["/images/ai-trading-bot/terminal-preview.webp", "AI Trading Bot terminal output"],
+            ["/images/ai-trading-bot/hosting-preview.webp", "AI Trading Bot Railway hosting screen"]
           ]
         }
       ];
@@ -241,46 +278,53 @@
       const projectDescription = document.getElementById("projectDescription");
       const projectTags = document.getElementById("projectTags");
       const projectLink = document.getElementById("projectLink");
-      const projectCounter = document.getElementById("projectCounter");
+      const projectSelector = document.getElementById("projectSelector");
+      const projectButtons = Array.from(projectSelector.querySelectorAll("button"));
+      const projectStatus = document.getElementById("projectStatus");
+      const screenshotCount = document.getElementById("screenshotCount");
+
+      function renderScreenshot() {
+        const project = projects[projectIndex];
+        const [imageSource, imageDescription] = project.images[imageIndex];
+        projectImage.src = imageSource;
+        projectImage.alt = imageDescription;
+        screenshotCount.textContent = `Screenshot ${imageIndex + 1} of ${project.images.length}`;
+      }
 
       function renderProject() {
         const project = projects[projectIndex];
-        const [imageSource, imageDescription] = project.images[imageIndex];
         projectTitle.textContent = project.title;
         projectDescription.textContent = project.description;
-        projectImage.src = imageSource;
-        projectImage.alt = imageDescription;
         projectTags.innerHTML = project.tags.map((tag) => `<span>${tag}</span>`).join("");
-        projectCounter.textContent = `${String(projectIndex + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
-
         projectLink.href = project.link;
         projectLink.target = project.external ? "_blank" : "_self";
-        projectLink.textContent = project.external ? "View project ↗" : "View project →";
+        projectLink.textContent = project.external ? "View in GitHub ↗" : "View project →";
+        renderScreenshot();
       }
 
-      document.getElementById("nextProject").addEventListener("click", () => {
-        projectIndex = (projectIndex + 1) % projects.length;
-        imageIndex = 0;
-        renderProject();
+      projectButtons.forEach((button, index) => {
+        button.addEventListener("click", () => {
+          if (index === projectIndex) return;
+          projectButtons[projectIndex].setAttribute("aria-pressed", "false");
+          button.setAttribute("aria-pressed", "true");
+          projectIndex = index;
+          imageIndex = 0;
+          renderProject();
+          projectStatus.textContent = `${projects[projectIndex].title} selected. ${screenshotCount.textContent}.`;
+        });
       });
 
-      document.getElementById("prevProject").addEventListener("click", () => {
-        projectIndex = (projectIndex - 1 + projects.length) % projects.length;
-        imageIndex = 0;
-        renderProject();
-      });
+      function moveScreenshot(step) {
+        const { length } = projects[projectIndex].images;
+        imageIndex = (imageIndex + step + length) % length;
+        renderScreenshot();
+        projectStatus.textContent = `${screenshotCount.textContent}. ${projectImage.alt}.`;
+      }
 
-      document.getElementById("nextImage").addEventListener("click", () => {
-        const project = projects[projectIndex];
-        imageIndex = (imageIndex + 1) % project.images.length;
-        renderProject();
-      });
-
-      document.getElementById("prevImage").addEventListener("click", () => {
-        const project = projects[projectIndex];
-        imageIndex = (imageIndex - 1 + project.images.length) % project.images.length;
-        renderProject();
-      });
+      document.getElementById("prevImage").addEventListener("click", () => moveScreenshot(-1));
+      document.getElementById("nextImage").addEventListener("click", () => moveScreenshot(1));
+      projectSelector.hidden = false;
+      document.getElementById("screenshotControls").hidden = false;
     </script>
   </body>
 </html>
