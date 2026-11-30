@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Athena | Adam Ashton</title>
+    <meta name="description" content="How Adam Ashton built Athena, a Django web app for tracking supplier invoices, preparing estimates and generating branded PDFs for building jobs.">
+    <link rel="canonical" href="https://adamashton.dev/projects/athena/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Athena | Adam Ashton">
+    <meta property="og:description" content="A web app for builders and tradespeople to track material costs and prepare customer estimates.">
+    <meta property="og:url" content="https://adamashton.dev/projects/athena/">
+    <meta property="og:image" content="https://adamashton.dev/images/Athena/Athena%20Dashboard.png">
+    <meta property="og:image:alt" content="The Athena dashboard">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">ADAM ASHTON</a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/projects/">Projects</a>
+        <a href="/certifications">Certifications</a>
+        <a href="/#about">About</a>
+        <a href="/#journey">Journey</a>
+        <a href="/#skills">Skills</a>
+        <a class="nav-cv" href="/cv/Adam_Ashton_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+      </nav>
+    </header>
+
+    <main class="project-detail">
+      <a class="project-detail-back" href="/projects/">← All projects</a>
+
+      <section class="project-detail-hero" aria-labelledby="project-name">
+        <div class="project-detail-intro">
+          <h1 id="project-name">Athena</h1>
+          <p class="project-detail-lead">A web app for builders and tradespeople to track material costs and prepare customer estimates.</p>
+          <p>I built Athena to keep the paperwork for a building job in one place, from recording the supplier invoice to pricing materials and labour and generating a branded PDF for the customer.</p>
+          <div class="buttons">
+            <a class="primary" href="https://github.com/adamashton67/Athena" target="_blank" rel="noopener">View in GitHub ↗</a>
+          </div>
+          <div class="tags" aria-label="Technologies">
+            <span>Python</span><span>Django</span><span>SQLite</span><span>WeasyPrint</span>
+          </div>
+        </div>
+        <figure class="project-detail-shot">
+          <a href="/images/Athena/Athena%20Dashboard.png">
+            <img src="/images/Athena/Athena%20Dashboard.png" width="2878" height="1504" alt="Athena dashboard with shortcuts to invoices, estimates, materials, customers and merchants">
+          </a>
+          <figcaption>The dashboard brings the day-to-day paperwork into one place.</figcaption>
+        </figure>
+      </section>
+
+      <section class="project-detail-section" aria-labelledby="features-heading">
+        <h2 id="features-heading">What users can do</h2>
+        <div class="project-detail-features">
+          <article class="panel">
+            <h3>Record supplier purchases</h3>
+            <p>Save merchant invoices, attach the original file and assign each material line to a customer. A single purchase can cover several jobs.</p>
+          </article>
+          <article class="panel">
+            <h3>Price a job</h3>
+            <p>Describe the work, itemise materials and labour, and set material markup and VAT for the estimate.</p>
+          </article>
+          <article class="panel">
+            <h3>Generate a branded PDF</h3>
+            <p>Preview the document and export it as an estimate or invoice with a breakdown of the work and the total due.</p>
+          </article>
+        </div>
+        <div class="project-detail-gallery">
+          <figure class="project-detail-shot">
+            <a href="/images/Athena/Athena%20Estimate.png">
+              <img src="/images/Athena/Athena%20Estimate.png" width="2010" height="1648" loading="lazy" alt="Athena estimate editor with separate rows for materials and labour and a breakdown of the total">
+            </a>
+            <figcaption>The estimate editor shows materials, labour, markup and VAT together.</figcaption>
+          </figure>
+          <figure class="project-detail-shot">
+            <a href="/images/Athena/Athena%20PDF.png">
+              <img src="/images/Athena/Athena%20PDF.png" width="1676" height="1652" loading="lazy" alt="A generated estimate PDF with builder branding, itemised costs and the total due">
+            </a>
+            <figcaption>A branded estimate generated from the saved job details.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="project-detail-section" aria-labelledby="engineering-heading">
+        <h2 id="engineering-heading">Behind the scenes</h2>
+        <div class="project-detail-gallery">
+          <article class="panel">
+            <h3>Modelling purchases and estimates</h3>
+            <p>Django models each supplier invoice once and links individual material lines to the invoice and the customer. Customer estimates keep their own material and labour rows. Django formsets validate those rows and save them with the estimate in one database transaction.</p>
+          </article>
+          <article class="panel">
+            <h3>Calculating totals and rendering PDFs</h3>
+            <p>The server uses decimal arithmetic to apply markup and VAT, including per-item VAT overrides, and rounds totals to the penny. The preview and PDF share the same calculation. WeasyPrint turns the rendered Django template into the downloadable document.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer>
+        <h2>Adam Ashton</h2>
+        <p>Unified Communications Engineer exploring Python, automation and software development.</p>
+        <div class="footer-links">
+          <a href="https://github.com/adamashton67" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/adam-ashton-374401177" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="/cv/Adam_Ashton_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+        </div>
+        <p class="footer-copy">© 2026 Adam Ashton</p>
+      </footer>
+    </main>
+  </body>
+</html>

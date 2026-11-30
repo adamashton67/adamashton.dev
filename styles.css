@@ -377,6 +377,12 @@ h2 {
   align-items: flex-start;
 }
 
+.project-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .project-gallery-featured {
   display: block;
 }
